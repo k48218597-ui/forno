@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FORNO — піца у Києві</title>
+<meta name="description" content="FORNO — піцерія з дров’яною піччю у Києві. Свіжі інгредієнти, готуємо після замовлення, швидка доставка.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#home" class="logo" aria-label="FORNO">FORN<b>O</b></a>
+<nav id="nav" aria-label="Головна навігація"><a href="#home" data-r="home">Головна</a><a href="#menu" data-r="menu">Меню</a><a href="#about">Про нас</a><a href="#delivery">Доставка</a><a href="#contacts">Контакти</a></nav>
+<button class="btn p" id="openCart">Замовити <span class="cnt" id="cnt">0</span></button>
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button>
+</div></header>
+
+<main id="home-page">
+<div class="wrap hero">
+<div><span class="eyebrow">Піцерія з дров’яною піччю · Київ</span>
+<h1>Смак Італії у серці <em>Києва</em></h1>
+<p>Тісто на довгій ферментації, томати San Marzano та моцарела дня. Кожну піцу випікаємо за 90 секунд при 450 °C — і лише після вашого замовлення.</p>
+<div class="row"><a class="btn p" href="#menu">Переглянути меню</a><button class="btn" data-open>Замовити зараз</button></div></div>
+<div class="plate" id="heroPizza" role="img" aria-label="Піца Маргарита"></div>
+</div>
+<section><div class="wrap"><div class="head"><div><span class="eyebrow">Обране гостями</span><h2>Популярні позиції</h2></div><a class="btn" href="#menu">Усе меню</a></div><div class="bento" id="popular"></div></div></section>
+<section id="about"><div class="wrap about"><div><span class="eyebrow">Про нас</span><h2 style="margin:14px 0 22px">Піч, борошно й терпіння</h2>
+<p>FORNO відкрилась як маленька родинна піцерія з однією піччю та одним правилом: нічого зайвого. Тісто визріває 48 годин, соус — лише з томатів і солі, сир приїздить щодня.</p>
+<p>Ми не женемося за новинками. Ми шануємо неаполітанську традицію — і додаємо трохи київського характеру.</p></div>
+<div class="tiles"><div class="tile t1">48 годин<br>ферментації</div><div class="tile t2">450 °C<br>дров’яна піч</div><div class="tile t3">100%<br>італійське борошно</div><div class="tile t4">Щоденна<br>свіжа моцарела</div></div></div></section>
+<section id="delivery"><div class="wrap"><div class="head"><h2>Чому FORNO</h2></div><div class="adv">
+<div><span>01</span><h3>Свіжі інгредієнти</h3><p>Овочі й сир — щодня, без заморозки.</p></div>
+<div><span>02</span><h3>Після замовлення</h3><p>Ніяких заготовок: піца йде в піч, коли ви її замовили.</p></div>
+<div><span>03</span><h3>Швидка доставка</h3><p>У межах міста — від 40 хвилин, у термосумці.</p></div>
+<div><span>04</span><h3>Власна рецептура</h3><p>Тісто й соуси ми розробили самі.</p></div></div></div></section>
+<section><div class="wrap"><div class="head"><h2>Відгуки</h2></div><div class="rev">
+<blockquote>Найкраща піца, яку я їв у Києві. Борти повітряні, а Маргарита — просто ідеальна.<cite>Олена К. · демонстраційний відгук</cite></blockquote>
+<blockquote>Привезли гарячою за 35 хвилин. Диявола — рівно настільки гостра, наскільки треба.<cite>Максим Д. · демонстраційний відгук</cite></blockquote>
+<blockquote>Затишно, смачно й без метушні. Фірмова з бурратою — окреме задоволення.<cite>Ірина Т. · демонстраційний відгук</cite></blockquote></div></div></section>
+<section id="contacts"><div class="wrap contact"><div><span class="eyebrow">Контакти</span><h2 style="margin-top:14px">Завітайте до нас</h2>
+<dl><dt>Адреса (демо)</dt><dd>вул. Демонстраційна, 1, Київ</dd><dt>Телефон (демо)</dt><dd>+380 00 000 00 00</dd><dt>Години роботи</dt><dd>Щодня 11:00 – 23:00</dd></dl></div>
+<div class="map" role="img" aria-label="Демонстраційна карта розташування"><svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice"><rect width="600" height="360" fill="var(--line)"/><path d="M-10 250 C120 200 220 300 330 230 S520 120 620 170 L620 240 C520 190 400 300 330 290 S120 260 -10 310Z" fill="#9fc0c9" opacity=".6"/><g stroke="var(--surf)" stroke-width="12" fill="none"><path d="M0 90H600M0 190H600M130 0V360M300 0V360M470 0V360"/></g><g stroke="var(--surf)" stroke-width="5"><path d="M0 40H600M215 0V360M385 0V360"/></g><path d="M300 150a22 22 0 1 1 .1 0L300 190z" fill="#C4562F"/><circle cx="300" cy="128" r="8" fill="#fff"/><text x="16" y="344" font-size="12" fill="#26262A">Демонстраційне розташування</text></svg></div></div></section>
+</main>
+
+<main id="menu-page" hidden><div class="wrap">
+<div class="menuhead"><span class="eyebrow">Меню</span><h1 style="font-size:clamp(2.4rem,6vw,4.4rem);margin-top:12px">Наші піци</h1><div class="tabs" id="tabs"></div></div>
+<div class="mgrid" id="mgrid"></div></div></main>
+
+<footer><div class="wrap"><div class="g">
+<div><div class="logo">FORN<b>O</b></div><p style="opacity:.7;max-width:280px">Італійська піца з дров’яної печі у Києві.</p></div>
+<div><h4>Навігація</h4><a href="#home">Головна</a><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#delivery">Доставка</a></div>
+<div><h4>Контакти</h4><a href="#contacts">вул. Демонстраційна, 1</a><a href="#contacts">+380 00 000 00 00</a><a href="#contacts">11:00 – 23:00</a></div>
+<div><h4>Соцмережі</h4><a href="#home">Instagram</a><a href="#home">Facebook</a><a href="#home">Telegram</a></div></div>
+<small>© 2026 FORNO. Демонстраційний сайт — адреса, телефон і відгуки вигадані.</small></div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик"><header><h3 id="dTitle">Кошик</h3><button class="x" id="closeCart" aria-label="Закрити">×</button></header>
+<div class="items" id="items"></div><div id="foot"></div></aside>
+
+<script src="js/main.js"></script>
+</body>
+</html>
