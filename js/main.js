@@ -1,7 +1,7 @@
 // FORNO — Supabase + Edge Functions integration
 const SUPABASE_URL = "https://owcnkiukgqxrmxbdshjx.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UHbOczgOWQQRnFAIF2LAYw_8yKPi1Xt";
-const TURNSTILE_SITE_KEY = "0x4AAAAAAGdGcTq4szxTTh0H";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGoGrG0-SWbvIZkt";
 const FUNCTIONS_URL = `${SUPABASE_URL}/functions/v1`;
 
 const $ = (s) => document.querySelector(s);
