@@ -241,3 +241,9 @@ form button:disabled{opacity:.48}
   .wrap{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== Фото меню (WebP) ===== */
+.card img.photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:#14100d;outline:1px solid rgba(196,143,109,.14);outline-offset:-1px}
+.plate img.photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:drop-shadow(0 20px 24px rgba(0,0,0,.45))}
+/* Крупная карточка: не растягиваем фото сильно выше исходного разрешения (у forno-signature исходник 500 px) */
+.card.big img.photo{max-width:min(100%,420px);margin-inline:auto}
