@@ -26,6 +26,38 @@ function seededRandom(seed) {
     return seed / 233280;
   };
 }
+// Фото меню: локальні WebP-файли в assets/images/menu/ (адаптивні розміри за slug).
+// Якщо для товару немає фото або файл не завантажився — показується SVG-піца pizza().
+const PHOTO_DIR = "assets/images/menu/";
+const PHOTO_WIDTHS = {
+  margherita: [480, 960, 1200],
+  diavola: [480, 960],
+  "quattro-formaggi": [480, 960],
+  prosciutto: [480, 722],
+  pepperoni: [480, 960],
+  "forno-signature": [480],
+};
+const PHOTO_SIZES = {
+  card: "(max-width:560px) 92vw, (max-width:900px) 46vw, (max-width:1200px) 30vw, 380px",
+  big: "(max-width:900px) 92vw, 560px",
+  hero: "(max-width:560px) 80vw, (max-width:820px) 400px, 560px",
+};
+function pizzaPhoto(product, kind = "card") {
+  const widths = PHOTO_WIDTHS[product.slug];
+  if (!widths) return pizza(product);
+  const file = (w) => `${PHOTO_DIR}${product.slug}-${w}.webp`;
+  const src = Math.max(...widths.filter((w) => w <= 960));
+  const hero = kind === "hero";
+  return `<img class="photo" src="${file(src)}" srcset="${widths.map((w) => `${file(w)} ${w}w`).join(", ")}" sizes="${PHOTO_SIZES[kind]}" width="${src}" height="${src}" alt="${hero ? "" : escapeHtml(`Піца ${product.name}`)}" data-slug="${escapeHtml(product.slug)}" decoding="async" ${hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>`;
+}
+// Помилка завантаження фото → повертаємо SVG-піцу, щоб картка не лишилась порожньою.
+document.addEventListener("error", (event) => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.classList.contains("photo")) return;
+  const product = products.find((item) => item.slug === img.dataset.slug);
+  if (product) img.outerHTML = pizza(product);
+}, true);
+
 function pizza(product) {
   const toppings = SVG_TOPPINGS[product.slug] || [];
   const random = seededRandom((product.slug || "").length * 37 + (product.name || "").charCodeAt(0));
@@ -92,7 +124,7 @@ async function loadCatalog() {
   if (!products.length) throw new Error("В Supabase пока нет доступных товаров.");
   cart = cart.filter((item) => productByLegacyId(item.id) && sizeFor(productByLegacyId(item.id), item.s));
   saveCart();
-  $("#heroPizza").innerHTML = pizza(products[0]);
+  $("#heroPizza").innerHTML = pizzaPhoto(products[0], "hero");
   renderPopular();
   renderMenu();
   draw();
@@ -103,7 +135,7 @@ function productCard(product, big = false) {
   const sizes = product.sizes;
   const chosen = sizeFor(product, selected);
   return `<article class="card${big ? " big" : ""}" data-id="${escapeHtml(product.legacy_id)}">
-    ${pizza(product)}
+    ${pizzaPhoto(product, big ? "big" : "card")}
     <span class="tag">${escapeHtml(product.category)}</span>
     <h3>${escapeHtml(product.name)}</h3>
     <p>${escapeHtml(product.description || "")}</p>
